@@ -1,5 +1,4 @@
 import pymysql
-
 from python.config.config import MYSQL
 
 conn = pymysql.connect(
