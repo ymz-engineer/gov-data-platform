@@ -1,11 +1,9 @@
 import pandas as pd
 from sqlalchemy import create_engine
 from sqlalchemy.engine import URL
-
 from config.config import MYSQL
 
-
-def read_person():
+def read_person(person_last_time):
 
     try:
 
@@ -23,7 +21,7 @@ def read_person():
 
         engine = create_engine(mysql_url)
 
-        sql = """
+        sql = f"""
         SELECT
             id,
             name,
@@ -31,7 +29,7 @@ def read_person():
             age,
             dept,
             update_time
-        FROM person
+        FROM person where update_time > '{person_last_time}'
         """
 
         df = pd.read_sql(sql, engine)
